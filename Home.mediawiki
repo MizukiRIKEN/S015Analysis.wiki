@@ -1,0 +1,50 @@
+Main macros
+* Assemble four root files into one. 
+  No event selection 
+Assemble_flowv4.C(.h, .sh)
+ Input: TPC    run2881_s0.reco.v1.04.root, 
+        BEAM   beam_run2881.ridf.root,
+        Kyoto  run2881.kyotopos.root,
+        Katana 
+ Output: run2881_flw_v4.#.root
+ 
+ command: RUN=2881 VER=4.# root Assemble_flowv4.C
+
+
+* Set event and track selection flags Make mixed events
+  Good events and tracks were selectively stored.
+  Vertex oriented to the target
+  Beam ID selection
+  Track vertex distance 
+  STParticle(TObject) is assigned.
+    Set track PID
+    Set Pt weight 
+
+AsmFlw_getEvents.C(.h .sh)
+ Input:  run2881_flw_v4.#.root
+
+ Output: (REAL)   run2881_rdflw_v4.#.#.root
+         (MIXed)  run2881_mxflw_v4.#.#.root
+
+ command: RUN=2881 VER=4.#.# MIX=0/1 root AsmFlw_getEvents.C
+
+* Get flattening correction parameters dividing along with multiplicity and polar angle
+calcFlattenParameter.C
+ command: RUN={2900,2881,....} VER=4.#.# MIX=0/1 root calcFlattenParameter.C  
+  
+  STFlowCorrection.hh is needed to be loaded as
+  gSystem->Load("STFlowCorrection_cc.so");
+  in .rootlogon.C
+
+ Output database: (REAL) db/cfrun2900_rdflw_v4.#.#.m#n#mtktheta.txt
+
+* Collect phi with flatten parameters
+getFlatten2Dcorrected.C(.h, .sh)
+ command: RUN=2881 VER=4.#.# BRUN=2900 BVER=4.#.# CVER=#1 root getFlatten2Dcorrected.C
+
+
+
+
+
+
+    

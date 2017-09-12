@@ -20,7 +20,7 @@ Assemble_flowv4.C(.h, .sh)
     Set track PID
     Set Pt weight 
 
-AsmFlw_getEvents.C(.h .sh)
+AsmFlw_getEvents_v2.C(.h .sh)
  Input:  run2881_flw_v4.#.root
 
  Output: (REAL)   run2881_rdflw_v4.#.#.root

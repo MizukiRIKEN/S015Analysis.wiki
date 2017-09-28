@@ -30,9 +30,13 @@
 * 3. calcFlattenParameter.C
  * purpose: Get flattening correction parameters dividing along with multiplicity and polar angle
  * command: RUN={2900,2881,....} VER=4.#.# MIX=0/1 root calcFlattenParameter.C  
-  
-  STFlowCorrection.hh is needed to be loaded in .rootlogon.C such as
+ 
+
+  STFlowCorrection.hh is needed to be complied and loaded in .rootlogon.C such as
+
   gSystem->Load("STFlowCorrection_cc.so");
+
+ 
   
  * Output database: (REAL) db/cfrun2900_rdflw_v4.#.#.m#n#mtktheta.txt
 
@@ -41,7 +45,7 @@
  * command: RUN=2881 VER=4.#.# BRUN=2900 BVER=4.#.# CVER=#1 root getFlatten2Dcorrected.C
 
 
-
+Links: [[https://github.com/MizukiRIKEN/S015Analysis.git]] [[b6f514c98f7ea1702d6ced964618e3450dd7f9de]]
 
 
 

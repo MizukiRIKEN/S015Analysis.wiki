@@ -26,6 +26,7 @@
     * (MIXed)  run2881_mxflw_v4.#.#.root  ( when MIX=1 )
 
  * command: RUN=2881 VER=4.#.# MIX=0/1 root AsmFlw_getEvents.C
+ * Plotting MACRO : source runList108.sh, RUN={$FULL} VER=4.#.# root drawRDvsMX.C
 
 * 3. calcFlattenParameter.C
  * purpose: Get flattening correction parameters dividing along with multiplicity and polar angle
